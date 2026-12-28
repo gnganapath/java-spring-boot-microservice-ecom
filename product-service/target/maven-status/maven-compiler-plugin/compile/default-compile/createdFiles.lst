@@ -1,3 +1,6 @@
-com\ecommerce\product\ProductServiceApplication.class
-com\ecommerce\product\ProductController$Product.class
 com\ecommerce\product\ProductController.class
+com\ecommerce\product\ProductServiceApplication.class
+com\ecommerce\product\ProductDataInitializer.class
+com\ecommerce\product\ProductRepository.class
+com\ecommerce\product\Product.class
+com\ecommerce\product\ProductService.class
