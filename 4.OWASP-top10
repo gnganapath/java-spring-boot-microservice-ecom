@@ -1,0 +1,44 @@
+OWASP (Open Worldwide Application Security Project) is a nonprofit organization focused on improving software and web application security.
+
+OWASP provides security guidelines, tools, documentation, and best practices to help developers build secure applications.
+
+One of its most popular resources is the OWASP Top 10, which identifies critical web application security risks.
+
+🛡️ OWASP Top 10 (2025 Latest Version)
+
+According to OWASP, the latest released version is OWASP Top 10:2025.
+
+#	Security Risk	Simple Explanation
+1	Broken Access Control	Users access resources without proper permission
+2	Security Misconfiguration	Incorrect security settings expose applications
+3	Software Supply Chain Failures	Security issues involving dependencies and build systems
+4	Cryptographic Failures	Sensitive information is inadequately protected
+5	Injection	Untrusted input affects commands or queries
+6	Insecure Design	Security weaknesses in application architecture
+7	Authentication Failures	Weak login and identity verification
+8	Software or Data Integrity Failures	Untrusted software or data modifications
+9	Security Logging & Alerting Failures	Security incidents are not properly detected
+10	Mishandling of Exceptional Conditions	Errors and unexpected conditions are handled insecurely
+
+OWASP Top 10 Security
+The OWASP Top 10 is the industry-standard awareness list of the most critical web application security risks (with the 2025 edition as the current release alongside widely referenced 2021 guidance). Unlike PCI DSS (which is payment-scope focused), OWASP applies to every API, microservice, and UI.
+
+How it maps to a Java / Spring Boot + React stack:
+
+Broken Access Control / IDOR: Enforce ownership and RBAC/ABAC checks on every backend endpoint (never trust UI route guards or userId query params).
+
+Injection (SQL / Command / XSS): Parameterized queries/JPA bindings, strict input validation, safe output encoding, and avoiding dangerouslySetInnerHTML or unsanitized sinks.
+
+Cryptographic Failures: Proper TLS, strong hashing/signing, no hardcoded secrets (use vaults/secret managers).
+
+Insecure Design & Business Logic Flaws: Price/quantity recalculation on the server, coupon/state-machine checks, rate limiting.
+
+Security Misconfiguration & Vulnerable Components: Lock down CORS/CSRF/headers, disable debug endpoints, patch dependencies, run SAST/SCA in CI.
+
+Authentication & Session Failures: Short-lived tokens, safe refresh rotation, secure cookie/storage choices, MFA.
+
+Logging & Alerting Gaps: Audit auth/payment/admin events without logging PANs, JWTs, or secrets.
+
+SSRF: Allowlist outbound URLs when fetching webhooks, callbacks, or media.
+
+
